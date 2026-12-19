@@ -1,0 +1,27 @@
+services:
+  neo4j:
+    image: neo4j:5.26.28-community
+    container_name: neo4j_movielens
+    # Запуск від UID хоста, інакше entrypoint ставить import/ у 0700 і convert.py не може записати CSV.
+    user: "1000:1000"
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/password123
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
+      NEO4J_dbms_security_procedures_allowlist: "apoc.*,gds.*"
+      NEO4J_server_memory_heap_initial__size: "512m"
+      NEO4J_server_memory_heap_max__size: "4G"
+      # Матеріалізація 50 000 ребер SIMILAR інакше впирається в ліміт пам'яті транзакції.
+      NEO4J_db_memory_transaction_total_max: "0"
+      NEO4J_dbms_memory_transaction_total_max: "0"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - ./import:/var/lib/neo4j/import
+
+volumes:
+  neo4j_data:
+  neo4j_logs:

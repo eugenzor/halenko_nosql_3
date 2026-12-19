@@ -1,0 +1,13 @@
+# Датасет MovieLens і сирі файли GroupLens не комітимо: ліцензія забороняє поширення.
+ml-1m/
+*.dat
+
+# Згенеровані CSV для LOAD CSV лишаються локальними.
+import/*.csv
+
+# Віртуальне середовище і байткод Python.
+.venv
+__pycache__
+__pycache__/
+*.py[cod]
+*$py.class
